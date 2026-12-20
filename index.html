@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Un espacio de divulgación sobre psiquiatría, salud pública, filosofía, literatura, historia y cultura.">
+<title>Psiquiatría y Cultura</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #f7f5f0;
+  color: #344252;
+  line-height: 1.7;
+}
+
+header {
+  background: #18334d;
+  color: white;
+  padding: 28px 8%;
+  border-bottom: 4px solid #b28b50;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.subtitle {
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+  color: #d9d9d9;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font: 14px Arial, sans-serif;
+}
+
+.hero {
+  background: linear-gradient(135deg, #18334d, #31556b);
+  color: white;
+  text-align: center;
+  padding: 90px 8%;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 54px);
+  font-weight: normal;
+  max-width: 850px;
+  margin: auto;
+  line-height: 1.2;
+}
+
+.line {
+  width: 65px;
+  height: 3px;
+  background: #b28b50;
+  margin: 30px auto;
+}
+
+.hero p {
+  max-width: 750px;
+  margin: auto;
+  font-size: 19px;
+  color: #e7eaf0;
+}
+
+section {
+  padding: 65px 8%;
+}
+
+h2 {
+  color: #18334d;
+  font-size: 30px;
+  font-weight: normal;
+  margin-bottom: 22px;
+}
+
+.intro {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.intro p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.topics {
+  background: white;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.card {
+  background: #f7f5f0;
+  padding: 28px;
+  text-align: left;
+  border-bottom: 3px solid #b28b50;
+}
+
+.card h3 {
+  color: #18334d;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font: 14px/1.7 Arial, sans-serif;
+}
+
+.reading {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.feature {
+  background: white;
+  padding: 32px;
+  border-left: 4px solid #b28b50;
+  text-align: left;
+  margin-top: 25px;
+}
+
+.feature h3 {
+  color: #18334d;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+footer {
+  background: #18334d;
+  color: white;
+  text-align: center;
+  padding: 35px 8%;
+  font: 13px Arial, sans-serif;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 60px 7%;
+  }
+  section {
+    padding: 48px 7%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Psiquiatría y Cultura</div>
+  <div class="subtitle">CONOCIMIENTO · PENSAMIENTO · DIVULGACIÓN</div>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#proposito">El proyecto</a>
+    <a href="#temas">Temas</a>
+    <a href="#lecturas">Lecturas</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <h1>Comprender el mundo también es una forma de conocernos.</h1>
+  <div class="line"></div>
+  <p>
+    Un espacio para explorar las ideas, comprender la mente,
+    descubrir la cultura y acercarnos al conocimiento sin fronteras.
+  </p>
+</section>
+
+<section id="proposito">
+  <div class="intro">
+    <h2>Una invitación a pensar y descubrir</h2>
+
+    <p>
+      Psiquiatría y Cultura es un portal de divulgación dedicado
+      a la psiquiatría, la salud pública, la filosofía, la literatura,
+      la historia y la cultura.
+    </p>
+
+    <p>
+      Aquí leerás ensayos, artículos, reflexiones y recomendaciones
+      de lectura que dialogan con la vida cotidiana y nos ayuden a
+      comprender mejor al ser humano y la sociedad.
+    </p>
+
+    <p>
+      Creemos que el conocimiento no debe permanecer encerrado
+      en las aulas ni reservado a los especialistas. Debe circular,
+      despertar preguntas y estar al alcance de todos.
+    </p>
+  </div>
+</section>
+
+<section class="topics" id="temas">
+  <h2>Un universo de conocimiento</h2>
+  <p>Seis caminos para descubrir, aprender y reflexionar.</p>
+
+  <div class="grid">
+
+    <article class="card">
+      <h3>Psiquiatría y mente</h3>
+      <p>Salud mental, neurociencias, comportamiento humano y comprensión de la vida psíquica.</p>
+    </article>
+
+    <article class="card">
+      <h3>Salud pública</h3>
+      <p>Epidemiología, prevención, políticas sanitarias y desafíos de la salud colectiva.</p>
+    </article>
+
+    <article class="card">
+      <h3>Psicología y sociedad</h3>
+      <p>Emociones, relaciones humanas, personalidad y fenómenos psicológicos de nuestro tiempo.</p>
+    </article>
+
+    <article class="card">
+      <h3>Filosofía y pensamiento</h3>
+      <p>Existencia, libertad, conocimiento y las grandes preguntas de la condición humana.</p>
+    </article>
+
+    <article class="card">
+      <h3>Literatura y creación</h3>
+      <p>Libros, autores, narrativa, poesía e imaginación para interpretar el mundo.</p>
+    </article>
+
+    <article class="card">
+      <h3>Historia y cultura</h3>
+      <p>Civilizaciones, memoria, patrimonio y diversidad cultural.</p>
+    </article>
+
+  </div>
+</section>
+
+<section id="lecturas">
+  <div class="reading">
+    <h2>La lectura como punto de encuentro</h2>
+
+    <p>
+      Las ideas merecen ser compartidas. Queremos ofrecer
+      una selección de artículos, ensayos y publicaciones
+      que inviten a descubrir nuevas perspectivas.
+    </p>
+
+    <div class="feature">
+      <h3>Una biblioteca en construcción</h3>
+      <p>
+        Primera publicación destacada
+        Psicobiología del hombre de Pedro Ortiz, 
+        una lectura crítica desde la 
+        neurociencia contemporánea
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Psiquiatría y Cultura</p>
+  <p>Un espacio para comprender, aprender y compartir.</p>
+  <p>© 2026 · Divulgación y conocimiento.</p>
+</footer>
+
+</body>
+</html>
