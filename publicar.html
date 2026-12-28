@@ -557,7 +557,7 @@ a{color:var(--teal2)}
       .then(function () { paso("página eliminada", true); return getFile("index.html"); })
       .then(function (f) {
         if (!f) return null;
-        var nuevo = quitarBloque(f.text, '<article class="featured"', [href]);
+        var nuevo = quitarBloque(f.text, '<article class="featured"', '</article>', [href]);
         if (nuevo === f.text) return null;
         return putFile("index.html", b64(nuevo), "Quitar tarjeta de " + href);
       })
@@ -592,16 +592,20 @@ a{color:var(--teal2)}
     }).catch(function (e) { $("listaDoc").innerHTML = '<div class="fila">Error: ' + e.message + "</div>"; });
   }
 
-  function quitarBloque(html, marca, agujas) {
-    var partes = html.split(marca), out = [partes[0]];
-    for (var i = 1; i < partes.length; i++) {
-      var trozo = partes[i], coincide = false;
+  function quitarBloque(html, marca, cierre, agujas) {
+    var pos = 0, out = "", idx;
+    while ((idx = html.indexOf(marca, pos)) !== -1) {
+      var fin = html.indexOf(cierre, idx);
+      if (fin === -1) { out += html.slice(pos); return out; }
+      var bloque = html.slice(idx, fin + cierre.length);
+      var quitar = false;
       for (var j = 0; j < agujas.length; j++) {
-        if (agujas[j] && trozo.indexOf(agujas[j]) !== -1) { coincide = true; break; }
+        if (agujas[j] && bloque.indexOf(agujas[j]) !== -1) { quitar = true; break; }
       }
-      if (!coincide) out.push(marca + trozo);
+      out += html.slice(pos, idx) + (quitar ? "" : bloque);
+      pos = fin + cierre.length;
     }
-    return out.join("");
+    return out + html.slice(pos);
   }
 
   function borrarDocumento(ruta, btn) {
@@ -613,7 +617,7 @@ a{color:var(--teal2)}
       .then(function (f) {
         if (!f) return null;
         var base = ruta.split("/").pop();
-        var nuevo = quitarBloque(f.text, '<article class="resource"', [ruta, encodeURI(ruta), base, encodeURIComponent(base)]);
+        var nuevo = quitarBloque(f.text, '<article class="resource"', '</article>', [ruta, encodeURI(ruta), base, encodeURIComponent(base)]);
         if (nuevo === f.text) return null;
         return putFile("index.html", b64(nuevo), "Quitar tarjeta de " + base);
       })
