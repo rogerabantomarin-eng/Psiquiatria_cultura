@@ -69,8 +69,37 @@ a{color:var(--teal2)}
 
   <section class="card">
     <div class="tabs">
+      <button id="tabArt">Artículo</button>
       <button id="tabDoc" class="on">Documento</button>
       <button id="tabAdmin">Administrar</button>
+    </div>
+
+    <!-- ARTÍCULO -->
+    <div id="paneArt" class="hidden">
+      <label for="aTitulo">Título</label>
+      <input type="text" id="aTitulo" placeholder="La persona, el cerebro y la sociedad">
+
+      <div class="row">
+        <div>
+          <label for="aKicker">Antetítulo</label>
+          <input type="text" id="aKicker" placeholder="Ensayo · Neurociencia">
+        </div>
+        <div>
+          <label for="aFecha">Fecha o referencia</label>
+          <input type="text" id="aFecha" placeholder="diciembre de 2026">
+        </div>
+      </div>
+
+      <label for="aEntradilla">Entradilla (se ve al inicio y en la tarjeta)</label>
+      <textarea id="aEntradilla" style="min-height:80px" placeholder="Dos o tres frases que resuman el artículo."></textarea>
+
+      <label for="aTexto">Texto del artículo</label>
+      <p class="hint">Usa <b>##</b> para los apartados, <b>###</b> para subtítulos, <b>&gt;</b> para una cita destacada, <b>-</b> para listas, <b>**negrita**</b> y <b>*cursiva*</b>.</p>
+      <textarea id="aTexto" style="min-height:260px" placeholder="## Primer apartado&#10;&#10;Texto del apartado.&#10;&#10;## Segundo apartado&#10;&#10;Más texto."></textarea>
+
+      <div class="row" style="margin-top:14px">
+        <div><button id="btnArt">Publicar artículo</button></div>
+      </div>
     </div>
 
     <!-- DOCUMENTO -->
@@ -116,7 +145,10 @@ a{color:var(--teal2)}
     <div id="paneAdmin" class="hidden">
       <p class="hint">Documentos de la biblioteca. Al borrar, se elimina también su tarjeta de la página.</p>
       <div class="row" style="margin-top:10px"><div><button class="ghost" id="btnRecargar">Recargar lista</button></div></div>
-      <div id="listaDoc" class="lista" style="margin-top:14px"></div>
+      <h2 style="margin-top:22px">Artículos</h2>
+      <div id="listaArt" class="lista" style="margin-top:10px"></div>
+      <h2 style="margin-top:22px">Documentos</h2>
+      <div id="listaDoc" class="lista" style="margin-top:10px"></div>
     </div>
 
     <div class="log" id="log"></div>
@@ -287,15 +319,16 @@ a{color:var(--teal2)}
   }
 
   // ---------------------------------------------------------------- pestañas
-  $("tabDoc").addEventListener("click", function () {
-    $("tabDoc").classList.add("on"); $("tabAdmin").classList.remove("on");
-    $("paneDoc").classList.remove("hidden"); $("paneAdmin").classList.add("hidden");
-  });
-  $("tabAdmin").addEventListener("click", function () {
-    $("tabAdmin").classList.add("on"); $("tabDoc").classList.remove("on");
-    $("paneAdmin").classList.remove("hidden"); $("paneDoc").classList.add("hidden");
-    cargarLista();
-  });
+  function tab(id) {
+    ["Art", "Doc", "Admin"].forEach(function (t) {
+      $("tab" + t).classList.toggle("on", t === id);
+      $("pane" + t).classList.toggle("hidden", t !== id);
+    });
+    if (id === "Admin") { cargarLista(); cargarArticulos(); }
+  }
+  $("tabArt").addEventListener("click", function () { tab("Art"); });
+  $("tabDoc").addEventListener("click", function () { tab("Doc"); });
+  $("tabAdmin").addEventListener("click", function () { tab("Admin"); });
 
   // ---------------------------------------------------------------- documento
   var archivoElegido = null;
@@ -379,6 +412,159 @@ a{color:var(--teal2)}
     lector.readAsArrayBuffer(archivoElegido);
   });
 
+  // ---------------------------------------------------------------- artículo
+  var CSS_ART = "\n:root{--ink:#172b3a;--blue:#174d61;--gold:#b28b4b;--paper:#f7f4ed;--muted:#65717a;--line:#ddd6c8;--white:#fff}\n*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.78}\na{color:var(--blue)}.top{background:var(--blue);color:#fff;padding:15px 22px;text-align:center;font:600 12px/1.4 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}.hero{padding:76px 22px 62px;background:linear-gradient(135deg,#102f40,#1d5667);color:#fff}.hero-inner{max-width:880px;margin:auto}.kicker{font:600 12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e2c58e}.hero h1{font-size:clamp(2.25rem,6vw,4.5rem);line-height:1.08;max-width:820px;margin:22px 0}.subtitle{font-size:clamp(1.05rem,2.4vw,1.35rem);color:#e9e6df;max-width:700px}.meta{font:13px/1.6 Arial,sans-serif;color:#d8dfe1;margin-top:30px}.wrap{max-width:820px;margin:0 auto;padding:48px 24px 90px}.lead{font-size:1.28rem;line-height:1.7;color:#263f4d}.rule{width:70px;height:3px;background:var(--gold);margin:32px 0}.toc{background:#fff;border:1px solid var(--line);padding:24px 28px;margin:35px 0}.toc strong{font:700 12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}.toc ol{margin:12px 0 0;padding-left:22px}.toc li{margin:5px 0}.toc a{text-decoration:none}.wrap h2{font-size:2rem;line-height:1.2;color:var(--blue);margin:58px 0 18px}.wrap h3{font-size:1.28rem;color:var(--blue);margin:30px 0 8px}.wrap p{margin:0 0 20px}.pull{border-left:4px solid var(--gold);padding:12px 22px;margin:30px 0;color:#344c58;font-size:1.25rem;font-style:italic}.tablebox{overflow-x:auto;margin:26px 0}table{border-collapse:collapse;width:100%;font:14px/1.5 Arial,sans-serif;background:#fff}th{background:var(--blue);color:#fff;text-align:left}th,td{padding:12px;border:1px solid #d8dfe1;vertical-align:top}tr:nth-child(even) td{background:#f0f3f2}.note{font:13px/1.6 Arial,sans-serif;color:var(--muted);background:#fff;border:1px solid var(--line);padding:18px 20px;margin:28px 0}.refs{font-size:.93rem}.refs li{margin:0 0 10px;overflow-wrap:anywhere}.footer{background:#102f40;color:#e9e6df;text-align:center;padding:35px 20px;font:13px Arial,sans-serif}.footer strong{display:block;color:#fff;letter-spacing:.08em;margin-bottom:8px}\n@media(max-width:600px){.hero{padding:54px 20px 44px}.wrap{padding:35px 20px 65px}.wrap h2{font-size:1.65rem}.lead{font-size:1.12rem}th,td{padding:9px}}\n";
+
+  function inlineMd(s) {
+    s = esc(s);
+    s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    return s;
+  }
+  function idDe(t) {
+    return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  }
+  function mdAhtml(md) {
+    var lineas = md.replace(/\r/g, "").split("\n");
+    var out = [], par = [], lista = [], cita = [], toc = [];
+    function cerrarPar() { if (par.length) { out.push("<p>" + inlineMd(par.join(" ")) + "</p>"); par = []; } }
+    function cerrarLista() { if (lista.length) { out.push("<ul>" + lista.map(function (x) { return "<li>" + inlineMd(x) + "</li>"; }).join("") + "</ul>"); lista = []; } }
+    function cerrarCita() { if (cita.length) { out.push('<div class="pull">' + inlineMd(cita.join(" ")) + "</div>"); cita = []; } }
+    lineas.forEach(function (l) {
+      var t = l.trim();
+      if (!t) { cerrarPar(); cerrarLista(); cerrarCita(); return; }
+      var h2 = t.match(/^##\s+(.*)$/), h3 = t.match(/^###\s+(.*)$/);
+      if (h2) {
+        cerrarPar(); cerrarLista(); cerrarCita();
+        var id = idDe(h2[1]);
+        out.push('<h2 id="' + id + '">' + inlineMd(h2[1]) + "</h2>");
+        toc.push({ id: id, t: h2[1] });
+        return;
+      }
+      if (h3) { cerrarPar(); cerrarLista(); cerrarCita(); out.push("<h3>" + inlineMd(h3[1]) + "</h3>"); return; }
+      if (/^>\s?/.test(t)) { cerrarPar(); cerrarLista(); cita.push(t.replace(/^>\s?/, "")); return; }
+      if (/^[-*]\s+/.test(t)) { cerrarPar(); cerrarCita(); lista.push(t.replace(/^[-*]\s+/, "")); return; }
+      cerrarLista(); cerrarCita(); par.push(t);
+    });
+    cerrarPar(); cerrarLista(); cerrarCita();
+    return { html: out.join("\n"), toc: toc };
+  }
+
+  function paginaArticulo(d) {
+    var r = mdAhtml(d.texto);
+    var toc = "";
+    if (r.toc.length) {
+      toc = '<nav class="toc"><strong>En este artículo</strong><ol>' +
+        r.toc.map(function (x) { return '<li><a href="#' + x.id + '">' + esc(x.t) + "</a></li>"; }).join("") +
+        "</ol></nav>";
+    }
+    return "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"UTF-8\">\n" +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      '<meta name="description" content="' + esc(d.entradilla) + '">\n' +
+      "<title>" + esc(d.titulo) + " | Psiquiatría y Cultura</title>\n<style>" + CSS_ART + "</style>\n</head>\n<body>\n" +
+      '<div class="top">Psiquiatría y Cultura · Conocimiento, pensamiento, divulgación</div>\n' +
+      '<header class="hero"><div class="hero-inner"><div class="kicker">' + esc(d.kicker) + "</div><h1>" + esc(d.titulo) +
+      "</h1><p class=\"subtitle\">" + esc(d.entradilla) + "</p><div class=\"meta\">" + esc(d.meta) + "</div></div></header>\n" +
+      '<main class="wrap">\n<p class="lead">' + esc(d.entradilla) + "</p>\n<div class=\"rule\"></div>\n" + toc + "\n" +
+      r.html +
+      "\n</main>\n<footer class=\"footer\"><strong>PSIQUIATRÍA Y CULTURA</strong>Conocimiento, pensamiento, divulgación<br>Comprender el mundo también es una forma de conocernos.</footer>\n</body>\n</html>\n";
+  }
+
+  function insertarEnSeccion(html, seccion, tarjeta) {
+    var i = html.indexOf('id="' + seccion + '"');
+    if (i < 0) throw new Error("No se encontró la sección «" + seccion + "»");
+    var j = html.indexOf("</section>", i);
+    var bloque = html.slice(i, j);
+    var k = bloque.lastIndexOf("</article>");
+    if (k < 0) throw new Error("No se encontró dónde insertar");
+    var pos = i + k + "</article>".length;
+    return html.slice(0, pos) + "\n" + tarjeta + html.slice(pos);
+  }
+
+  $("btnArt").addEventListener("click", function () {
+    limpiarLog();
+    if (!token) { log("Primero comprueba el token (sección 1).", "err"); return; }
+    var titulo = $("aTitulo").value.trim();
+    var texto = $("aTexto").value.trim();
+    if (!titulo) { log("Falta el título.", "err"); return; }
+    if (!texto) { log("Falta el texto del artículo.", "err"); return; }
+    var kicker = $("aKicker").value.trim() || "Artículo";
+    var entradilla = $("aEntradilla").value.trim();
+    var meta = $("aFecha").value.trim() || "Psiquiatría y Cultura";
+    var slug = idDe(titulo);
+    if (!slug) { log("El título no sirve para el nombre del archivo.", "err"); return; }
+    var ruta = slug + ".html";
+    var btn = this; btn.disabled = true;
+    log("Creando " + ruta + "…");
+    putFile(ruta, b64(paginaArticulo({ titulo: titulo, kicker: kicker, entradilla: entradilla, meta: meta, texto: texto })),
+      "Artículo: " + titulo)
+      .then(function () {
+        log("✓ Artículo subido.", "ok");
+        return getFile("index.html").then(function (f) {
+          if (!f) throw new Error("No se pudo leer index.html");
+          var tarjeta = '<article class="featured" data-form="1">\n' +
+            '          <div class="featured-aside">\n' +
+            '            <span>' + esc(kicker) + '</span>\n' +
+            '            <strong>' + esc(titulo) + '</strong>\n' +
+            '            <span>Lectura</span>\n' +
+            '          </div>\n' +
+            '          <div class="featured-body">\n' +
+            '            <div class="section-kicker">Publicación</div>\n' +
+            '            <h3>' + esc(titulo) + '</h3>\n' +
+            '            <p>' + esc(entradilla) + '</p>\n' +
+            '            <a class="text-link" href="' + ruta + '">Leer el artículo completo</a>\n' +
+            '          </div>\n' +
+            '        </article>';
+          var nuevo = insertarEnSeccion(f.text, "lecturas", tarjeta);
+          return putFile("index.html", b64(nuevo), "Lecturas: " + titulo);
+        });
+      })
+      .then(function () {
+        log("✓ Tarjeta añadida a «Lecturas destacadas».", "ok");
+        log("Listo. En 1–2 minutos estará en: " + ruta);
+      })
+      .catch(function (e) { log("✗ " + e.message, "err"); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  function cargarArticulos() {
+    if (!token) { $("listaArt").innerHTML = '<div class="fila">Conecta el token primero.</div>'; return; }
+    $("listaArt").innerHTML = '<div class="fila">Cargando…</div>';
+    getFile("index.html").then(function (f) {
+      if (!f) throw new Error("No se pudo leer index.html");
+      var partes = f.text.split('<article class="featured"').slice(1);
+      var arts = [];
+      partes.forEach(function (b) {
+        if (b.indexOf('data-form="1"') === -1) return;
+        var href = (b.match(/href="([^"]+\.html)"/) || [])[1];
+        var h3 = (b.match(/<h3>(.*?)<\/h3>/) || [])[1] || href;
+        if (href) arts.push({ href: href, titulo: h3.replace(/<[^>]+>/g, "") });
+      });
+      $("listaArt").innerHTML = arts.length ? "" : '<div class="fila">No hay artículos publicados desde el formulario.</div>';
+      arts.forEach(function (a) {
+        $("listaArt").appendChild(fila(a.titulo, a.href, function (btn) { borrarArticulo(a.href, btn); }));
+      });
+    }).catch(function (e) { $("listaArt").innerHTML = '<div class="fila">Error: ' + e.message + "</div>"; });
+  }
+
+  function borrarArticulo(href, btn) {
+    if (!confirm("¿Eliminar el artículo «" + href + "»?\n\nSe borra la página y su tarjeta.")) return;
+    btn.disabled = true; limpiarLog();
+    log("Eliminando " + href + "…");
+    delFile(href, "Eliminar artículo: " + href)
+      .then(function () { paso("página eliminada", true); return getFile("index.html"); })
+      .then(function (f) {
+        if (!f) return null;
+        var nuevo = quitarBloque(f.text, '<article class="featured"', [href]);
+        if (nuevo === f.text) return null;
+        return putFile("index.html", b64(nuevo), "Quitar tarjeta de " + href);
+      })
+      .then(function () { paso("tarjeta eliminada", true); paso("Listo.", true); cargarLista(); })
+      .catch(function (e) { paso("fallo: " + e.message, false); btn.disabled = false; });
+  }
+
   // ---------------------------------------------------------------- administrar
   function fila(etiqueta, meta, accion) {
     var d = document.createElement("div"); d.className = "fila";
@@ -434,7 +620,7 @@ a{color:var(--teal2)}
       .then(function () { paso("tarjeta eliminada", true); paso("Listo. El sitio se actualiza en 1–2 minutos.", true); cargarLista(); })
       .catch(function (e) { paso("fallo: " + e.message, false); btn.disabled = false; });
   }
-  $("btnRecargar").addEventListener("click", cargarLista);
+  $("btnRecargar").addEventListener("click", function () { cargarLista(); cargarArticulos(); });
 })();
 </script>
 </body>
