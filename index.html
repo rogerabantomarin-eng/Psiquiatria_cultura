@@ -186,7 +186,12 @@
       .brand-name { font-size: 22px; }
     }
 
-    .director-credentials { margin-top: 30px; }
+    .director-credentials {
+      grid-column: 1 / -1;
+      width: 100%;
+      min-width: 0;
+      margin-top: 30px;
+    }
     .director-subsection { margin-top: 34px; }
     .director-subsection h3 { color: var(--navy); font-size: 23px; font-weight: normal; margin: 0 0 18px; }
     .research-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; }
