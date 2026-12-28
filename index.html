@@ -185,6 +185,27 @@
       .featured-body, .featured-aside { padding: 27px; }
       .brand-name { font-size: 22px; }
     }
+
+    .director-credentials { margin-top: 30px; }
+    .director-subsection { margin-top: 34px; }
+    .director-subsection h3 { color: var(--navy); font-size: 23px; font-weight: normal; margin: 0 0 18px; }
+    .research-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; }
+    .research-card, .book-card { background:#fff; border:1px solid var(--line); border-top:3px solid var(--blue); padding:22px; }
+    .research-card .card-number, .book-card .card-number { color:var(--gold); font:700 10px Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; }
+    .research-card h4, .book-card h4 { color:var(--navy); font-size:18px; line-height:1.35; font-weight:normal; margin:10px 0 8px; }
+    .research-card p, .book-card p { color:var(--muted); font:14px/1.65 Arial,sans-serif; margin:0; }
+    .books-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    .book-card { min-height:148px; }
+    .book-card h4 { font-size:17px; }
+    .director-note { color:var(--muted); font:13px/1.6 Arial,sans-serif; margin-top:14px; }
+    @media (max-width:800px) {
+      .research-grid { grid-template-columns:1fr; }
+      .books-grid { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width:560px) {
+      .books-grid { grid-template-columns:1fr; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
@@ -355,8 +376,42 @@
             <li>Docente universitario de la Universidad Nacional Mayor de San Marcos.</li>
             <li>Médico asistente del Hospital Nacional Víctor Larco Herrera.</li>
             <li>Jefe de la Oficina de Epidemiología del Hospital Nacional Víctor Larco Herrera (2015–2020).</li>
+            <li>Director médico del Centro Médico y Psicológico Salud Mental y Desarrollo.</li>
           </ul>
           <p>Desde Psiquiatría y Cultura promueve el encuentro entre el conocimiento científico y las humanidades, con una perspectiva interdisciplinaria sobre la mente y la condición humana.</p>
+        </div>
+
+        <div class="director-credentials">
+          <section class="director-subsection" aria-labelledby="investigaciones-director">
+            <div class="section-kicker">Investigación</div>
+            <h3 id="investigaciones-director">Trabajos de investigación</h3>
+            <div class="research-grid">
+              <article class="research-card">
+                <span class="card-number">Psiquiatría · Tesis de especialidad</span>
+                <h4>Prevalencia de conducta suicida en una universidad pública y factores asociados</h4>
+                <p>Investigación presentada para optar el título de especialista en Psiquiatría.</p>
+              </article>
+              <article class="research-card">
+                <span class="card-number">Psiquiatría forense · Gestión clínica</span>
+                <h4>Factores asociados a la hospitalización prolongada en pacientes judiciales</h4>
+                <p>Estudio desarrollado en el Hospital Nacional Víctor Larco Herrera.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="director-subsection" aria-labelledby="libros-director">
+            <div class="section-kicker">Producción intelectual</div>
+            <h3 id="libros-director">Libros y publicaciones</h3>
+            <div class="books-grid">
+              <article class="book-card"><span class="card-number">Neurociencias</span><h4>Neurociencias para psiquiatras: La consciencia y sus cuatro estadios</h4></article>
+              <article class="book-card"><span class="card-number">Tratamiento</span><h4>Tratamientos en Psiquiatría: el arte de restaurar las redes</h4></article>
+              <article class="book-card"><span class="card-number">Paradigmas</span><h4>La psiquiatría del porvenir: hacia un nuevo paradigma</h4></article>
+              <article class="book-card"><span class="card-number">Biomarcadores</span><h4>Del biomarcador al psicomarcador</h4></article>
+              <article class="book-card"><span class="card-number">Divulgación</span><h4>La ciudad que habla: El yo, la consciencia y las redes de la mente</h4></article>
+              <article class="book-card"><span class="card-number">Narrativa</span><h4>El diario de un caminante: del hijo pródigo al prodigio</h4></article>
+            </div>
+            <p class="director-note">La relación reúne obras de divulgación, psiquiatría, neurociencias y narrativa. Los enlaces individuales a las ediciones se incorporarán cuando estén verificados.</p>
+          </section>
         </div>
       </div>
     </section>
